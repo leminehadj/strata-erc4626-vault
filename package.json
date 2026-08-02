@@ -1,0 +1,23 @@
+{
+  "name": "strata-erc4626-vault",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev -w @strata/api\" \"npm run dev -w @strata/web\"",
+    "test": "npm run test:contracts && npm run test -w @strata/api && npm run test -w @strata/web",
+    "test:contracts": "hardhat test",
+    "compile": "hardhat compile",
+    "typecheck": "npm run build -w @strata/shared && tsc --noEmit && npm run typecheck -w @strata/shared && npm run typecheck -w @strata/api && npm run typecheck -w @strata/web",
+    "build": "npm run build -w @strata/shared && npm run build -w @strata/api && npm run build -w @strata/web",
+    "check": "npm run typecheck && npm test && npm run compile && npm run build"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "@openzeppelin/contracts": "^5.4.0",
+    "concurrently": "^9.2.1",
+    "hardhat": "^2.26.3",
+    "typescript": "^5.9.2"
+  }
+}
+
